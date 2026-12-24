@@ -1,0 +1,156 @@
+# 14 — Project Status
+
+**Project:** School Diary
+**Last updated:** 2026-12-24
+
+---
+
+## 1. Current Status
+
+| Aspect                 | Status                                                                     |
+| ---------------------- | -------------------------------------------------------------------------- |
+| Phase                  | **Phase 0 (Foundation & Setup) COMPLETE — awaiting approval for Phase 1A** |
+| Documentation          | ✅ All 16 documents complete and reviewed                                  |
+| Application code       | ✅ Phase 0 infrastructure only — no business features                      |
+| Dependencies installed | ✅ npm workspaces (`api`, `web`) — `npm audit`: **0 vulnerabilities**      |
+| Next step              | Approval → Phase 1A per `11-IMPLEMENTATION-ROADMAP.md`                     |
+
+### Phase 0 Acceptance Criteria (AC-0) — result
+
+| #   | Criterion                                                     | Result                                                                                                     |
+| --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1   | `GET /health` returns `{ status: "ok", db: "up" }`            | ✅ Verified live (200; MongoDB connected)                                                                  |
+| 2   | Better Auth login flow (`sign-in` sets cookie, `get-session`) | ⏸️ **Deferred to Phase 1A** — user instruction for Phase 0: no authentication implementation, mock or real |
+| 3   | Sample protected route returns 401/200                        | ⏸️ **Deferred to Phase 1A** (depends on criterion 2)                                                       |
+| 4   | Checks green: lint + typecheck (+ smoke)                      | ✅ `npm run lint`, `npm run typecheck`, `npm run format:check`, API `build`, health smoke — all exit 0     |
+| 5   | No business modules yet — infrastructure only                 | ✅ Only config/middleware/health/db/logger present; `/api/v1` has no routes                                |
+
+> Criteria 2–3 are **not skipped** — they move to Phase 1A where Better Auth is implemented for real (never mocked). Roadmap AC-1A must absorb them.
+
+### Documentation deliverables (16 files)
+
+| #   | File                                 | Status           |
+| --- | ------------------------------------ | ---------------- |
+| 1   | `docs/01-PROJECT-OVERVIEW.md`        | ✅ Complete      |
+| 2   | `docs/02-REQUIREMENTS.md`            | ✅ Complete      |
+| 3   | `docs/03-USER-ROLES-PERMISSIONS.md`  | ✅ Complete      |
+| 4   | `docs/04-SYSTEM-ARCHITECTURE.md`     | ✅ Complete      |
+| 5   | `docs/05-DATABASE-DESIGN.md`         | ✅ Complete      |
+| 6   | `docs/06-API-DOCUMENTATION.md`       | ✅ Complete      |
+| 7   | `docs/07-FRONTEND-STRUCTURE.md`      | ✅ Complete      |
+| 8   | `docs/08-BACKEND-STRUCTURE.md`       | ✅ Complete      |
+| 9   | `docs/09-UI-UX-GUIDELINES.md`        | ✅ Complete      |
+| 10  | `docs/10-AUTHENTICATION-SECURITY.md` | ✅ Complete      |
+| 11  | `docs/11-IMPLEMENTATION-ROADMAP.md`  | ✅ Complete      |
+| 12  | `docs/12-TESTING-STRATEGY.md`        | ✅ Complete      |
+| 13  | `docs/13-DEPLOYMENT-GUIDE.md`        | ✅ Complete      |
+| 14  | `docs/14-PROJECT-STATUS.md`          | ✅ This document |
+| 15  | `README.md`                          | ✅ Complete      |
+| 16  | `AGENTS.md`                          | ✅ Complete      |
+
+### Phase 0 code deliverables (infrastructure only)
+
+| Area             | Files                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Root workspace   | `package.json` (workspaces + dev scripts), `.gitignore`, `.prettierrc`, `.prettierignore`                                      |
+| API — config     | `api/package.json`, `api/tsconfig.json`, `api/tsconfig.build.json`, `api/eslint.config.mjs`, `api/.env.example`                |
+| API — source     | `src/index.ts`, `src/app.ts`, `src/config/{env,constants}.ts`, `src/lib/{logger,errors}.ts`, `src/db/connection.ts`            |
+| API — middleware | `src/middleware/{requestContext,errorHandler,notFound}.ts`, `src/routes/health.ts`, `src/types/express.d.ts`                   |
+| Web — scaffold   | `web/package.json`, `web/tsconfig.json`, `web/next.config.ts`, `web/eslint.config.mjs`, `web/components.json`, `web/AGENTS.md` |
+| Web — source     | `web/src/app/{layout,page}.tsx`, `web/src/app/globals.css`, `web/src/components/ui/button.tsx`, `web/src/lib/utils.ts`         |
+
+---
+
+## 2. Business Decisions (Q-01 … Q-20)
+
+> **No rule was invented for these.** Proposed defaults are documented in `02-REQUIREMENTS.md` §3 and marked _pending approval_. Development of affected features should not begin until the owning question is resolved or the default is formally accepted.
+
+| Q    | Topic                                                    | Affects                  | Proposed default                                  | Status                |
+| ---- | -------------------------------------------------------- | ------------------------ | ------------------------------------------------- | --------------------- |
+| Q-01 | Account provisioning: admin-created vs open signup       | FR-AUTH-01               | Admin-created + invite                            | ⏳ pending            |
+| Q-02 | Email provider for password reset                        | FR-AUTH-05               | SMTP provider; v1 fallback: admin manual reset    | ⏳ pending            |
+| Q-03 | Academic year/term data model                            | FR-CLS-05, all schemas   | `academicYear` string field; year mgmt UI Phase 2 | ⏳ pending            |
+| Q-04 | Diary edit-after-publish semantics                       | FR-DIA-03                | Edits allowed, audited, timestamp updated         | ⏳ pending            |
+| Q-05 | Timetable scope                                          | 01 §4.3                  | Out of scope v1; diary subjects free-form         | ⏳ pending            |
+| Q-06 | Notification channels (in-app/email/SMS/push)            | FR-NTF, ADR-006          | In-app only in v1                                 | ⏳ pending            |
+| Q-07 | Multi-tenancy (one school vs many)                       | whole architecture       | Single school per deployment                      | ⏳ pending            |
+| Q-08 | Attendance freeze window                                 | FR-ATT-02/08             | Edit until 23:59 school time; admin reopen        | ⏳ pending            |
+| Q-09 | Holiday/weekend calendar                                 | FR-ATT-08                | Configurable weekends; holiday list Phase 2       | ⏳ pending            |
+| Q-10 | Leave backdating rules                                   | FR-LEV-08                | Past-date approval: admin only                    | ⏳ pending            |
+| Q-11 | Homework submission model (mark-done vs uploads)         | FR-HW-03/05              | v1 teacher mark-done; submissions deferred        | ⏳ pending            |
+| Q-12 | Grading scale & report card format                       | FR-EXM-06/08             | Percentage + admin-configured letter bands        | ⏳ pending            |
+| Q-13 | School timezone/locale                                   | NFR-17, dates everywhere | Single configurable school timezone               | ⏳ pending            |
+| Q-14 | Data retention/deletion policy (minors)                  | NFR-19                   | Archive default; audited hard delete on request   | ⏳ pending            |
+| Q-15 | Sibling linking: one parent → many children              | FR-STU-05                | Supported (assumed; design already multi-child)   | ⏳ pending            |
+| Q-16 | Multi-role users (e.g., teacher who is also coordinator) | 03 §1                    | One role per user                                 | ⏳ pending            |
+| Q-17 | Do students get login accounts?                          | 05 §4.5 `userId?`        | Yes, optional login for students                  | ⏳ pending            |
+| Q-18 | Repo layout: monorepo (`apps/`) vs separate folders      | 07 §8                    | npm workspaces monorepo                           | ✅ **decided (D-07)** |
+| Q-19 | File attachment storage (diary/homework/photos)          | FR-DIA-02, FR-STU-09     | Local disk v1 → object storage later              | ⏳ pending            |
+| Q-20 | Hosting target: single VPS (Compose) vs PaaS             | 13 §2                    | Single VPS + Docker Compose                       | ⏳ pending            |
+
+**Additional micro-decision:** password policy (min 8, mixed case + digit) — proposed in `02` §5, pending approval.
+
+---
+
+## 3. Decisions Log (approved)
+
+| ID      | Decision                                                                                                                               | Source           | Date       |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------- |
+| D-01    | Tech stack: Next.js + TS, Tailwind/shadcn, Express, MongoDB/Mongoose, Better Auth, Zod, REST `/api/v1`                                 | Brief (BR-04)    | 2026-12-24 |
+| D-02    | Five roles: admin, teacher, student, parent, coordinator                                                                               | Brief (BR-02)    | 2026-12-24 |
+| D-03    | Phase 1 / Phase 2 module split                                                                                                         | Brief (BR-03)    | 2026-12-24 |
+| D-04    | Parent access enforced at backend API **and** DB query level; frontend gating cosmetic                                                 | Brief (BR-01)    | 2026-12-24 |
+| D-05    | Documentation before any code                                                                                                          | Brief (BR-05)    | 2026-12-24 |
+| ADR-003 | Capability-based RBAC with per-role data scopes                                                                                        | Docs review      | 2026-12-24 |
+| ADR-004 | Guardian links resolved live from DB per request (never in JWT/cookie)                                                                 | Docs review      | 2026-12-24 |
+| ADR-005 | Soft-delete/archive for academic records                                                                                               | Docs review      | 2026-12-24 |
+| D-06    | Prettier added as repo-wide formatter (tooling, not business)                                                                          | Phase 0          | 2026-12-24 |
+| D-07    | **Q-18 resolved:** root-level npm workspaces `web/` + `api/` (no `apps/` folder); shared-schema package deferred to Phase 1A           | User instruction | 2026-12-24 |
+| D-08    | Dependency security upgrades during Phase 0: **Mongoose 8 → 9** (critical mongodb-driver CVEs) and **Zod 3 → 4** (GHSA-mrhx-c7xc-m3w5) | `npm audit`      | 2026-12-24 |
+| D-09    | Phase 0 scope = user's explicit 11-task list; Better Auth + protected route + CI/test-harness deferred to Phase 1A                     | User instruction | 2026-12-24 |
+
+---
+
+## 4. Review Log
+
+### Documentation review (2026-12-24)
+
+| Check                                       | Result      | Notes                                                                                                                                                               |
+| ------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Architecture consistency (01/04/07/08)      | ✅ Pass     | Two-tier design consistent; module maps align (04 §4 ↔ 08 §2)                                                                                                       |
+| Database ↔ API consistency (05/06)          | ✅ Pass     | All API resources map to collections; scoping table (05 §7.3) matches access rules (06 §9)                                                                          |
+| DB relationships verified (05 §2)           | ✅ Pass     | ERD ↔ collection definitions ↔ indexes consistent; unique constraints cover FR-ATT-10, FR-DIA-09, FR-STU-07                                                         |
+| API contracts reviewed (06)                 | ✅ Pass     | Envelope/error codes uniform; ~91 endpoints cover all FR IDs; Phase 2 sections marked                                                                               |
+| Role permissions audited (03)               | ✅ Pass     | Matrix covers all capabilities; enforcement layers defined                                                                                                          |
+| **Guardian data isolation audited (10 §5)** | ✅ Pass     | G-1…G-10 rules + scope resolvers + P-01…P-15 escape tests; BR-01 referenced in 01/03/04/05/06/07/10/12                                                              |
+| Missing requirements check (02 §3)          | ✅ Pass     | 15 gaps identified → Q-01…Q-15 (later Q-16…Q-20 added during cross-doc review)                                                                                      |
+| Acceptance criteria per phase (11)          | ✅ Pass     | AC-0, AC-1A, AC-1B, AC-2A, AC-2B, AC-FINAL                                                                                                                          |
+| Cross-references valid                      | ✅ Pass     | All doc links resolve within `docs/`                                                                                                                                |
+| Fixes applied during review                 | ✅ Resolved | (a) `03` §2.2 footnote 3 stray backtick → corrected; (b) `04` §4 module map aligned with `08` §2 — `audit` moved to cross-cutting `lib/`, `dashboards` module added |
+
+### Phase 0 validation (2026-12-24)
+
+| Check                                      | Result  | Evidence                                                                                               |
+| ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------ |
+| Dependencies install (root workspaces)     | ✅ Pass | `npm install` — 500+ packages, lockfile created                                                        |
+| `npm audit`                                | ✅ Pass | **0 vulnerabilities** (after Mongoose 9 + Zod 4 upgrades, D-08)                                        |
+| Backend dev server                         | ✅ Pass | `npm run dev:api` on :4000                                                                             |
+| `GET /health`                              | ✅ Pass | `200 {"status":"ok","db":"up",…}` — live MongoDB connection                                            |
+| Error handling (no skip)                   | ✅ Pass | Unknown route → `404 {error:{code:"NOT_FOUND"}}`; malformed JSON → `400 {code:"BAD_REQUEST"}`          |
+| Frontend dev server                        | ✅ Pass | `npm run dev:web` — HTTP 200, title `School Diary` (bound to :3001, :3000 occupied by foreign process) |
+| Tailwind + shadcn/ui render                | ✅ Pass | `button.tsx` component renders on landing page                                                         |
+| ESLint (`npm run lint`)                    | ✅ Pass | Both workspaces, exit 0                                                                                |
+| TypeScript (`npm run typecheck`)           | ✅ Pass | Both workspaces, exit 0                                                                                |
+| Prettier (`npm run format:check`)          | ✅ Pass | All files match style                                                                                  |
+| API production build (`tsc`)               | ✅ Pass | `api/dist/` emitted, exit 0                                                                            |
+| Env examples present, no secrets committed | ✅ Pass | `api/.env.example` only; `.gitignore` covers `.env*`                                                   |
+
+---
+
+## 5. Open Items / Next Steps
+
+1. **Approval to start Phase 1A** (core backbone: auth, users, students, classes, teachers — per `11-IMPLEMENTATION-ROADMAP.md`).
+2. **Phase 1A must also deliver deferred AC-0 items:** Better Auth login flow + sample protected route (D-09), plus the roadmap's Phase 0 CI pipeline and vitest/supertest harness (not in the approved Phase 0 task list).
+3. **Resolve or accept defaults for Q-01 … Q-20** (19 remaining; Q-01/Q-03/Q-07/Q-13 block Phase 1A features).
+4. Confirm hosting target (Q-20) before deployment work.
+5. Known environment note: local port 3000 is occupied by another project's dev server — the web app auto-binds :3001 in development.
