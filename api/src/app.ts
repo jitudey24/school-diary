@@ -2,13 +2,15 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
-import pinoHttp from "pino-http";
-import { env } from "./config/env";
-import { logger } from "./lib/logger";
-import { requestContext } from "./middleware/requestContext";
-import { notFoundHandler } from "./middleware/notFound";
-import { errorHandler } from "./middleware/errorHandler";
-import { healthRouter } from "./routes/health";
+import { pinoHttp } from "pino-http";
+import { env } from "./config/env.js";
+import { logger } from "./lib/logger.js";
+import { requestContext } from "./middleware/requestContext.js";
+import { notFoundHandler } from "./middleware/notFound.js";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { healthRouter } from "./routes/health.js";
+import { authHandler } from "./modules/auth/better-auth.js";
+import { apiRouter } from "./routes/index.js";
 
 /**
  * Express app assembly — exported without listening so integration
@@ -68,7 +70,13 @@ export function createApp(): express.Express {
     res.json({ name: "school-diary-api", version: "0.1.0", apiPrefix: "/api/v1" });
   });
   app.use("/health", healthRouter);
-  // Phase 0: /api/v1 has no business modules yet (docs/11 Phase 0 — no features)
+
+  // Better Auth endpoints (sign-in/sign-out/session/…) — must come AFTER
+  // express.json so better-call sees the parsed body (docs/10 §4).
+  app.use("/api/auth", authHandler);
+
+  // Business API (docs/06 §2–5) — every route guards itself with authGuard.
+  app.use("/api/v1", apiRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

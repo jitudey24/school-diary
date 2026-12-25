@@ -2,7 +2,7 @@
 
 **Project:** School Diary
 **Status:** Draft — pending approval
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Base URL:** `/api/v1` · **Auth:** Better Auth session cookie (`httpOnly`, `SameSite=Lax`)
 
 ---
@@ -22,16 +22,17 @@
 
 ### Error codes
 
-| HTTP | `code`              | Meaning                                                 |
-| ---- | ------------------- | ------------------------------------------------------- |
-| 400  | `BAD_REQUEST`       | Malformed request                                       |
-| 401  | `UNAUTHENTICATED`   | No/invalid session                                      |
-| 403  | `FORBIDDEN`         | Authenticated but not permitted (incl. unlinked parent) |
-| 404  | `NOT_FOUND`         | Resource missing **and caller allowed to know**         |
-| 409  | `CONFLICT`          | Duplicate/overlap/state conflict                        |
-| 422  | `VALIDATION_FAILED` | Zod failure — `details: [{ path, message }]`            |
-| 429  | `RATE_LIMITED`      | Throttled                                               |
-| 500  | `INTERNAL`          | Unexpected (no stack traces)                            |
+| HTTP | `code`                | Meaning                                                               |
+| ---- | --------------------- | --------------------------------------------------------------------- |
+| 400  | `BAD_REQUEST`         | Malformed request                                                     |
+| 401  | `UNAUTHENTICATED`     | No/invalid session                                                    |
+| 403  | `FORBIDDEN`           | Authenticated but not permitted (incl. unlinked parent)               |
+| 404  | `NOT_FOUND`           | Resource missing **and caller allowed to know**                       |
+| 409  | `CONFLICT`            | Duplicate/overlap/state conflict                                      |
+| 422  | `VALIDATION_FAILED`   | Zod failure — `details: [{ path, message }]`                          |
+| 429  | `RATE_LIMITED`        | Throttled                                                             |
+| 500  | `INTERNAL`            | Unexpected (no stack traces)                                          |
+| 503  | `SERVICE_UNAVAILABLE` | Dependency not ready (DB still connecting, auth init) — retry shortly |
 
 ### Roles referenced below: `A`=admin, `T`=teacher, `S`=student, `P`=parent, `C`=coordinator.
 

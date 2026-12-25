@@ -1,9 +1,9 @@
 import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
-import { env } from "../config/env";
-import { ERROR_CODES } from "../config/constants";
-import { ApiError } from "../lib/errors";
-import { logger } from "../lib/logger";
+import { env } from "../config/env.js";
+import { ERROR_CODES } from "../config/constants.js";
+import { ApiError } from "../lib/errors.js";
+import { logger } from "../lib/logger.js";
 
 /**
  * Central error handler — the ONLY place that formats the unified

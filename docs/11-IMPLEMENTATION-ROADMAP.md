@@ -1,9 +1,9 @@
 # 11 — Implementation Roadmap
 
 **Project:** School Diary
-**Status:** Draft — pending approval
-**Last updated:** 2026-12-24
-**Rule:** No application code until documentation is approved (BR-05).
+**Status:** Approved for development — Phase 1A complete; Phase 1B awaiting approval
+**Last updated:** 2026-12-25
+**Rule:** No application code until documentation is approved (BR-05) — satisfied 2026-12-25.
 
 ---
 
@@ -27,14 +27,16 @@ Estimates assume 1–2 developers. Each milestone ends with a review against its
 **Tasks**
 
 - [x] Scaffold monorepo (Q-18 decided: root-level workspaces): `web/`, `api/`, `docs/`
-- [ ] TypeScript configs, ESLint/Prettier, path aliases
-- [ ] Express app skeleton: middleware chain, error handler, `/health`, pino logging (08 §5–6)
-- [ ] Zod env loader; `.env.example`
-- [ ] Mongoose connection + `indexes.ts`
-- [ ] Better Auth configured with Mongo adapter; login/logout/session working against curl
-- [ ] Next.js scaffold: root layout, providers, `/login` page calling Better Auth client
+- [x] TypeScript configs, ESLint/Prettier, path aliases
+- [x] Express app skeleton: middleware chain, error handler, `/health`, pino logging (08 §5–6)
+- [x] Zod env loader; `.env.example`
+- [x] Mongoose connection + `indexes.ts`
+- [x] Better Auth configured with Mongo adapter; login/logout/session working against curl
+- [x] Next.js scaffold: root layout, providers, `/login` page calling Better Auth client
 - [ ] CI pipeline: typecheck + lint + test on PR
-- [ ] Test harness: vitest + supertest + test DB (12 §3)
+- [x] Test harness: vitest + supertest + test DB (12 §3)
+
+> Better Auth, the Next.js `/login` scaffold and the test harness were deferred from Phase 0 to Phase 1A by D-09 and are now delivered. **CI (task 6) remains the only open Phase 0 item.**
 
 **Acceptance criteria — AC-0**
 
@@ -50,15 +52,15 @@ Estimates assume 1–2 developers. Each milestone ends with a review against its
 
 **Tasks**
 
-- [ ] Capability map + `requireRole`/`requireCapability` middleware (03 §2)
-- [ ] `lib/scope.ts`: actor hydration, `resolveLinkedStudentIds`, `resolveAssignedSectionIds` + **unit tests**
-- [ ] Users module (admin CRUD, ban/unban, audit)
-- [ ] Teachers module (CRUD + linked users)
-- [ ] Classes & sections module (CRUD, rosters, teacher assignments)
-- [ ] Students module (CRUD, search, archive, CSV)
-- [ ] Guardian links module (link/unlink, partial unique index)
-- [ ] Admin frontend: layouts, users, teachers, classes, students pages (07 §2)
-- [ ] Audit logging for all mutations
+- [x] Capability map + `requireRole`/`requireCapability` middleware (03 §2)
+- [x] `lib/scope.ts`: actor hydration, `resolveLinkedStudentIds`, `resolveAssignedSectionIds` + **unit tests**
+- [x] Users module (admin CRUD, ban/unban, audit)
+- [x] Teachers module (CRUD + linked users)
+- [x] Classes & sections module (CRUD, rosters, teacher assignments)
+- [x] Students module (CRUD, search, archive, CSV)
+- [x] Guardian links module (link/unlink, partial unique index)
+- [x] Admin frontend: layouts, users, teachers, classes, students pages (07 §2)
+- [x] Audit logging for all mutations
 
 **Acceptance criteria — AC-1A**
 

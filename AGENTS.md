@@ -62,6 +62,7 @@ If documentation conflicts: **`10` (security) > `03` (permissions) > `06` (API) 
 ## 5. Coding Conventions (when development is approved)
 
 - TypeScript strict; no `any` at module boundaries.
+- **ESM only (project-wide mandate):** `"type": "module"` in every `package.json`; backend TypeScript uses `module`/`moduleResolution: NodeNext` and **relative imports must carry explicit `.js` extensions** (e.g. `from "./config/env.js"`). Never `require()`, `module.exports`, `exports.*`, `__dirname`, or `__filename` (use `import.meta` / `import.meta.dirname`). Frontend stays on Next-managed `moduleResolution: bundler`; keep both workspaces syntactically ESM.
 - Backend module pattern: `routes → controller → service → repository → schemas` (08 §3). Services own business rules + scoping; controllers stay HTTP-thin.
 - Shared Zod schemas in `packages/shared`; backend re-validates server-side regardless (Q-18 layout pending).
 - Errors: throw typed `ApiError`s; only the central error handler formats responses.

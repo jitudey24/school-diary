@@ -1,5 +1,5 @@
 import pino from "pino";
-import { env } from "../config/env";
+import { env } from "../config/env.js";
 
 /**
  * Structured JSON logger with secret redaction (docs/08 §9, NFR-02/NFR-06).

@@ -1,7 +1,7 @@
 # 14 — Project Status
 
 **Project:** School Diary
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -9,23 +9,37 @@
 
 | Aspect                 | Status                                                                     |
 | ---------------------- | -------------------------------------------------------------------------- |
-| Phase                  | **Phase 0 (Foundation & Setup) COMPLETE — awaiting approval for Phase 1A** |
-| Documentation          | ✅ All 16 documents complete and reviewed                                  |
-| Application code       | ✅ Phase 0 infrastructure only — no business features                      |
+| Phase                  | **Phase 1A (Core Backbone) COMPLETE — awaiting approval for Phase 1B**     |
+| Documentation          | ✅ All 16 documents complete; updated alongside Phase 1A (06/07/08/11/14)  |
+| Application code       | ✅ Phase 1A backend (auth/RBAC/scope + 6 modules) + admin frontend built  |
+| Tests                  | ✅ 59/59 passing (local mongod **and** Atlas `school_diary_test`)          |
 | Dependencies installed | ✅ npm workspaces (`api`, `web`) — `npm audit`: **0 vulnerabilities**      |
-| Next step              | Approval → Phase 1A per `11-IMPLEMENTATION-ROADMAP.md`                     |
+| Next step              | Review Phase 1A → approval → Phase 1B per `11-IMPLEMENTATION-ROADMAP.md`   |
 
 ### Phase 0 Acceptance Criteria (AC-0) — result
 
 | #   | Criterion                                                     | Result                                                                                                     |
 | --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | 1   | `GET /health` returns `{ status: "ok", db: "up" }`            | ✅ Verified live (200; MongoDB connected)                                                                  |
-| 2   | Better Auth login flow (`sign-in` sets cookie, `get-session`) | ⏸️ **Deferred to Phase 1A** — user instruction for Phase 0: no authentication implementation, mock or real |
-| 3   | Sample protected route returns 401/200                        | ⏸️ **Deferred to Phase 1A** (depends on criterion 2)                                                       |
+| 2   | Better Auth login flow (`sign-in` sets cookie, `get-session`) | ✅ **Delivered in Phase 1A** (D-09): curl + browser E2E sign-in sets httpOnly session cookie (2026-12-25)   |
+| 3   | Sample protected route returns 401/200                        | ✅ **Delivered in Phase 1A**: `GET /api/v1/me` → 401 without cookie, 200 with cookie                         |
 | 4   | Checks green: lint + typecheck (+ smoke)                      | ✅ `npm run lint`, `npm run typecheck`, `npm run format:check`, API `build`, health smoke — all exit 0     |
-| 5   | No business modules yet — infrastructure only                 | ✅ Only config/middleware/health/db/logger present; `/api/v1` has no routes                                |
+| 5   | No business modules yet — infrastructure only                 | ✅ Historical Phase 0 state; superseded by Phase 1A (modules now intentionally present)                      |
 
-> Criteria 2–3 are **not skipped** — they move to Phase 1A where Better Auth is implemented for real (never mocked). Roadmap AC-1A must absorb them.
+> Criteria 2–3 moved to Phase 1A per D-09 and are now verified — the AC-0 deferral is closed.
+
+### Phase 1A Acceptance Criteria (AC-1A) — result (2026-12-25)
+
+| #   | Criterion                                                                 | Result                                                                                                        |
+| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1   | Provisioning chain: user → teacher → class → section → student → guardian | ✅ Chain works end-to-end (integration tests + idempotent dev seed); all admin pages verified rendering live data in browser E2E — full manual click-through deferred to UAT |
+| 2   | Duplicate admissionNo / email / assignment → `409`                        | ✅ Covered by integration tests                                                                                |
+| 3   | Teacher sees only assigned sections                                       | ✅ Seeded scope test proves `resolveAssignedSectionIds` filtering                                               |
+| 4   | Parent-escape: linked student readable, unlinked ID → `403`               | ✅ Security suite (phase1a) — never 404, never partial data                                                     |
+| 5   | Unlink → next request `403`                                               | ✅ Live-link test in security suite                                                                             |
+| 6   | Archive: out of active rosters, kept in history                           | ✅ Integration-tested archive flow                                                                              |
+| 7   | Scope-resolver unit tests ≥ 90% branch coverage                           | ✅ `src/lib/scope.ts` **93.9%** branches (31/33)                                                               |
+| 8   | Every mutation writes an audit row                                        | ✅ Verified in integration tests (incl. audit step in assignment flow)                                          |
 
 ### Documentation deliverables (16 files)
 
@@ -58,6 +72,18 @@
 | API — middleware | `src/middleware/{requestContext,errorHandler,notFound}.ts`, `src/routes/health.ts`, `src/types/express.d.ts`                   |
 | Web — scaffold   | `web/package.json`, `web/tsconfig.json`, `web/next.config.ts`, `web/eslint.config.mjs`, `web/components.json`, `web/AGENTS.md` |
 | Web — source     | `web/src/app/{layout,page}.tsx`, `web/src/app/globals.css`, `web/src/components/ui/button.tsx`, `web/src/lib/utils.ts`         |
+
+### Phase 1A code deliverables
+
+| Area                | Delivered                                                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Auth / RBAC         | `modules/auth/` (Better Auth config, lazy `getAuth()`, role access-control), `middleware/authGuard.ts`, `middleware/requireCapability.ts`                                      |
+| Scope (BR-01)       | `lib/scope.ts` — `resolveLinkedStudentIds`, `resolveAssignedSectionIds`, actor hydration + unit tests (93.9% branch coverage)                                                  |
+| Domain modules      | `modules/{users,teachers,classes,students,guardians,audit}/` — routes → controller → service → repository → schemas, Zod-validated, audited                                     |
+| Seed                | `api/scripts/seed-dev.ts` — idempotent dev seed (5 roles, class/section, students, guardian links)                                                                            |
+| Frontend data layer | `web/src/lib/{api,types,auth-client,capabilities,schemas,session}.ts` — one typed API client, `ApiError`, server role gate                                                     |
+| Frontend shell      | `web/src/proxy.ts` (cookie redirect), `AppShell` (responsive sidebar/drawer/topbar), `PermissionGate` (cosmetic), `app/error.tsx` boundary                                     |
+| Frontend routes     | `(public)/login`, `(admin)/admin/*` (dashboard, users, students incl. guardians, classes, teachers, audit-logs), role layouts + dashboards for teacher/student/parent/coordinator, `app/page.tsx` role redirect, `api/export/students` CSV proxy |
 
 ---
 
@@ -94,20 +120,21 @@
 
 ## 3. Decisions Log (approved)
 
-| ID      | Decision                                                                                                                               | Source           | Date       |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------- |
-| D-01    | Tech stack: Next.js + TS, Tailwind/shadcn, Express, MongoDB/Mongoose, Better Auth, Zod, REST `/api/v1`                                 | Brief (BR-04)    | 2026-12-24 |
-| D-02    | Five roles: admin, teacher, student, parent, coordinator                                                                               | Brief (BR-02)    | 2026-12-24 |
-| D-03    | Phase 1 / Phase 2 module split                                                                                                         | Brief (BR-03)    | 2026-12-24 |
-| D-04    | Parent access enforced at backend API **and** DB query level; frontend gating cosmetic                                                 | Brief (BR-01)    | 2026-12-24 |
-| D-05    | Documentation before any code                                                                                                          | Brief (BR-05)    | 2026-12-24 |
-| ADR-003 | Capability-based RBAC with per-role data scopes                                                                                        | Docs review      | 2026-12-24 |
-| ADR-004 | Guardian links resolved live from DB per request (never in JWT/cookie)                                                                 | Docs review      | 2026-12-24 |
-| ADR-005 | Soft-delete/archive for academic records                                                                                               | Docs review      | 2026-12-24 |
-| D-06    | Prettier added as repo-wide formatter (tooling, not business)                                                                          | Phase 0          | 2026-12-24 |
-| D-07    | **Q-18 resolved:** root-level npm workspaces `web/` + `api/` (no `apps/` folder); shared-schema package deferred to Phase 1A           | User instruction | 2026-12-24 |
-| D-08    | Dependency security upgrades during Phase 0: **Mongoose 8 → 9** (critical mongodb-driver CVEs) and **Zod 3 → 4** (GHSA-mrhx-c7xc-m3w5) | `npm audit`      | 2026-12-24 |
-| D-09    | Phase 0 scope = user's explicit 11-task list; Better Auth + protected route + CI/test-harness deferred to Phase 1A                     | User instruction | 2026-12-24 |
+| ID      | Decision                                                                                                                                                                                                                                                                      | Source           | Date       |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------- |
+| D-01    | Tech stack: Next.js + TS, Tailwind/shadcn, Express, MongoDB/Mongoose, Better Auth, Zod, REST `/api/v1`                                                                                                                                                                        | Brief (BR-04)    | 2026-12-24 |
+| D-02    | Five roles: admin, teacher, student, parent, coordinator                                                                                                                                                                                                                      | Brief (BR-02)    | 2026-12-24 |
+| D-03    | Phase 1 / Phase 2 module split                                                                                                                                                                                                                                                | Brief (BR-03)    | 2026-12-24 |
+| D-04    | Parent access enforced at backend API **and** DB query level; frontend gating cosmetic                                                                                                                                                                                        | Brief (BR-01)    | 2026-12-24 |
+| D-05    | Documentation before any code                                                                                                                                                                                                                                                 | Brief (BR-05)    | 2026-12-24 |
+| ADR-003 | Capability-based RBAC with per-role data scopes                                                                                                                                                                                                                               | Docs review      | 2026-12-24 |
+| ADR-004 | Guardian links resolved live from DB per request (never in JWT/cookie)                                                                                                                                                                                                        | Docs review      | 2026-12-24 |
+| ADR-005 | Soft-delete/archive for academic records                                                                                                                                                                                                                                      | Docs review      | 2026-12-24 |
+| D-06    | Prettier added as repo-wide formatter (tooling, not business)                                                                                                                                                                                                                 | Phase 0          | 2026-12-24 |
+| D-07    | **Q-18 resolved:** root-level npm workspaces `web/` + `api/` (no `apps/` folder); shared-schema package deferred to Phase 1A                                                                                                                                                  | User instruction | 2026-12-24 |
+| D-08    | Dependency security upgrades during Phase 0: **Mongoose 8 → 9** (critical mongodb-driver CVEs) and **Zod 3 → 4** (GHSA-mrhx-c7xc-m3w5)                                                                                                                                        | `npm audit`      | 2026-12-24 |
+| D-09    | Phase 0 scope = user's explicit 11-task list; Better Auth + protected route + CI/test-harness deferred to Phase 1A                                                                                                                                                            | User instruction | 2026-12-24 |
+| D-10    | **Project-wide ESM mandate:** `"type": "module"` in root/`api`/`web`; api TS `module/moduleResolution: NodeNext` + explicit `.js` extensions on relative imports; one CJS default-import (`pino-http`) converted to named import; web keeps Next-managed `bundler` resolution | User instruction | 2026-12-25 |
 
 ---
 
@@ -145,12 +172,32 @@
 | API production build (`tsc`)               | ✅ Pass | `api/dist/` emitted, exit 0                                                                            |
 | Env examples present, no secrets committed | ✅ Pass | `api/.env.example` only; `.gitignore` covers `.env*`                                                   |
 
+### Phase 1A validation (2026-12-25)
+
+| Check                                          | Result  | Evidence                                                                                          |
+| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| API typecheck (`tsc --noEmit`)                 | ✅ Pass | exit 0                                                                                            |
+| API lint (ESLint)                              | ✅ Pass | exit 0 (3 unused-var errors found & fixed in this pass)                                           |
+| API tests — local mongod                       | ✅ Pass | **59/59** (`vitest run`, `school_diary_test` on localhost)                                        |
+| API tests — Atlas                              | ✅ Pass | **59/59** against configured `MONGODB_URI_TEST`                                                   |
+| Scope-resolver coverage                        | ✅ Pass | `src/lib/scope.ts` 93.9% branches (31/33) ≥ 90% gate                                              |
+| Web typecheck / lint / build                   | ✅ Pass | `tsc` exit 0 · ESLint 0 errors (12 warnings: `react-hooks/incompatible-library` from `watch()`) · `next build` 22 routes, exit 0 |
+| Prettier (`npm run format:check`)              | ✅ Pass | repo-wide, exit 0                                                                                 |
+| Unauthenticated smoke                          | ✅ Pass | `/`, `/admin/*`, `/teacher`, `/parent/children` → 307 → `/login` without session cookie           |
+| Sign-in smoke (curl)                           | ✅ Pass | `POST /api/auth/sign-in/email` → 200 + session cookie; `GET /api/v1/me` → 200 role `admin`        |
+| Browser E2E (login → admin)                    | ✅ Pass | `/` → `/login` → sign-in → `/admin` renders live data (3 students / 9 users / 2 teachers), **0 console errors** |
+| Role redirect (server-side)                    | ✅ Pass | admin visiting `/teacher` → `/admin`; `/parent/children` → `/admin` (via `requireRole` + `/me`)    |
+| Auth init bug (eager Better Auth `init()`)      | ✅ Fix  | lazy `getAuth()` + 503-until-DB-ready + self-heal on rejected `$context` (documented in 08 §8)     |
+
+> **Environment notes:** local mongod (`localhost:27017`, v9.0.4) used for fast iteration; final validation ran against Atlas. Dev seed generated password was displayed once at seed time and is **not stored anywhere** (rotating it = re-run seed with a new `SEED_PASSWORD`). Port 3000 previously held by a foreign dev server has been released — `next start` serves :3000.
+
 ---
 
 ## 5. Open Items / Next Steps
 
-1. **Approval to start Phase 1A** (core backbone: auth, users, students, classes, teachers — per `11-IMPLEMENTATION-ROADMAP.md`).
-2. **Phase 1A must also deliver deferred AC-0 items:** Better Auth login flow + sample protected route (D-09), plus the roadmap's Phase 0 CI pipeline and vitest/supertest harness (not in the approved Phase 0 task list).
-3. **Resolve or accept defaults for Q-01 … Q-20** (19 remaining; Q-01/Q-03/Q-07/Q-13 block Phase 1A features).
+1. **Review Phase 1A → approval to start Phase 1B** (diary, attendance, leave — per `11-IMPLEMENTATION-ROADMAP.md` §4; AC-1B gate).
+2. **CI pipeline still open** (roadmap Phase 0 task 6; D-09 absorbed it into Phase 1A but it was not built) — typecheck + lint + test workflow on PR.
+3. **Resolve or accept defaults for Q-01 … Q-20** (19 remaining; Q-01/Q-03/Q-07/Q-13 also block Phase 1B features).
 4. Confirm hosting target (Q-20) before deployment work.
-5. Known environment note: local port 3000 is occupied by another project's dev server — the web app auto-binds :3001 in development.
+5. UAT: full manual click-through of the provisioning chain (AC-1A criterion 1 is test/seed-verified; every step visible in UI confirmed page-by-page, not yet as one continuous human session).
+6. Known lint warnings: 12 × `react-hooks/incompatible-library` from react-hook-form `watch()` — upstream issue, no action required.

@@ -1,7 +1,7 @@
-import { createApp } from "./app";
-import { env } from "./config/env";
-import { connectDb, disconnectDb } from "./db/connection";
-import { logger } from "./lib/logger";
+import { createApp } from "./app.js";
+import { env } from "./config/env.js";
+import { connectDb, disconnectDb } from "./db/connection.js";
+import { logger } from "./lib/logger.js";
 
 const app = createApp();
 

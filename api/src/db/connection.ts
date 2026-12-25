@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
-import { env } from "../config/env";
-import { logger } from "../lib/logger";
+import { mongoUri } from "../config/env.js";
+import { logger } from "../lib/logger.js";
+import { ensureIndexes } from "./indexes.js";
 
 const RETRY_MS = 10_000;
 const SERVER_SELECTION_TIMEOUT_MS = 5_000;
@@ -22,9 +23,10 @@ export async function connectDb(): Promise<void> {
   if (shuttingDown) return;
   try {
     mongoose.set("strictQuery", true);
-    await mongoose.connect(env.MONGODB_URI, {
+    await mongoose.connect(mongoUri, {
       serverSelectionTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
     });
+    await ensureIndexes();
     logger.info("mongodb connected");
   } catch (err) {
     logger.error({ err }, "mongodb connection failed — retrying in background");

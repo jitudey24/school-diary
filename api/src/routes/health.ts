@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { isDbUp } from "../db/connection";
+import { isDbUp } from "../db/connection.js";
 
 export const healthRouter = Router();
 

@@ -2,6 +2,7 @@
   "name": "school-diary",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "School Student Digital Diary & Management Platform",
   "workspaces": [
     "api",
@@ -16,6 +17,8 @@
     "start:web": "npm run start -w web",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w api",
+    "seed": "npm run seed -w api",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

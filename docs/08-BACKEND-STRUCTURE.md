@@ -2,8 +2,8 @@
 
 **Project:** School Diary
 **Status:** Draft — pending approval
-**Last updated:** 2026-12-24
-**Runtime:** Node.js 20 LTS · Express 4 · TypeScript · Mongoose 9 · Zod 4 · Better Auth
+**Last updated:** 2026-12-25
+**Runtime:** Node.js 20 LTS · Express 4 · TypeScript · Mongoose 9 · Zod 4 · Better Auth · **ESM everywhere** (`"type": "module"`; TS `module/moduleResolution: NodeNext`; relative imports include the `.js` extension — see AGENTS.md §5)
 
 ---
 
@@ -22,7 +22,7 @@
 ```
 api/
 ├── src/
-│   ├── index.ts                     # boot: env → db connect → listen
+│   ├── index.ts                     # boot: env → listen → non-blocking db connect (/health db:"down" until ready)
 │   ├── app.ts                       # express app assembly (exported for tests)
 │   │
 │   ├── config/
@@ -213,6 +213,7 @@ Shared schemas should live in a shared workspace so frontend forms reuse them; *
 - `better-auth.ts`: mongo adapter (collections `users, sessions, accounts, verifications`), `role` field on user, session cookie options (`httpOnly`, `sameSite: "lax"`, `secure` in prod), password policy (min 8, mixed case + digit — pending approval).
 - Express receives the cookie; `authGuard` calls `betterAuth.api.getSession({ headers })` and hydrates `req.user` (including `role` from DB — a role change takes effect next request).
 - Logout/ban: `banned: true` → session rejected by Better Auth → 403.
+- **Lazy, self-healing init:** `betterAuth()` runs `init()` eagerly at construction (adapter index creation touches the DB) and caches the outcome, while the server boots with a non-blocking DB connect. `better-auth.ts` therefore exports `getAuth()` — an async factory that returns `503 SERVICE_UNAVAILABLE` until `isDbUp()`, and **rebuilds the instance if `$context` ever rejects**, so a transient init failure can never be cached forever. `authGuard`, `users.service`, `teachers.service` await `getAuth()`; the Express mount (`authHandler`) awaits it per request and caches `toNodeHandler(auth)` per instance.
 - Full design: [`10-AUTHENTICATION-SECURITY.md`](./10-AUTHENTICATION-SECURITY.md).
 
 ---

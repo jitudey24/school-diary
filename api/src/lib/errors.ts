@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorCode } from "../config/constants";
+import { ERROR_CODES, type ErrorCode } from "../config/constants.js";
 
 /**
  * Typed application errors — the ONLY types the error handler formats
@@ -34,3 +34,6 @@ export const badRequest = (message: string, details?: unknown) =>
 
 export const validationFailed = (message = "Invalid request", details?: unknown) =>
   new ApiError(422, ERROR_CODES.VALIDATION_FAILED, message, details);
+
+export const serviceUnavailable = (message = "Service temporarily unavailable") =>
+  new ApiError(503, ERROR_CODES.SERVICE_UNAVAILABLE, message);

@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import { ERROR_CODES } from "../config/constants";
+import { ERROR_CODES } from "../config/constants.js";
 
 /** 404 for any unmatched route, in the unified envelope. */
 export const notFoundHandler: RequestHandler = (req, res) => {
