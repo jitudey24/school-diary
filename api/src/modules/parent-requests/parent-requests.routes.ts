@@ -48,7 +48,7 @@ parentRequestsRouter.post("/parent-registration-requests", validate({ body: publ
     email,
     phone: body.phone,
     relation: body.relation,
-    studentId: student._id,
+    studentId: null,
     studentCode: body.studentId,
     status: "pending",
     createdAt: new Date(),
