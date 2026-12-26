@@ -12,7 +12,7 @@
 1. **Presentation only.** The frontend never decides authorization — Express does. Frontend role/capability checks only control what is _rendered_ (cosmetic).
 2. **One typed API client.** All network calls go through `lib/api.ts` — no raw `fetch` elsewhere.
 3. **Server Components first** for initial data; Client Components for interactivity (forms, grids).
-4. **Role-scoped layouts** via route groups; `src/proxy.ts` (Next 16's middleware — renamed from `middleware.ts`) redirects unauthenticated users to `/login` (redirect ≠ security). The proxy check is a cookie **presence** fast-path only; role correctness is proven server-side by `requireRole()` calling `GET /api/v1/me`.
+4. **Role-scoped layouts** via route groups; `src/proxy.ts` (Next 16's middleware — renamed from `middleware.ts`) redirects requests to protected routes when the session cookie is absent (redirect ≠ security). It never redirects `/login` based only on cookie presence: stale/forged cookies must not cause a `/login → / → /login` loop. Cookie presence is only a fast-path; session and role correctness are proven server-side by layouts calling `GET /api/v1/me`.
 5. **Consistent patterns:** every list page = filter bar + table + pagination; every form = zodResolver + server error mapping.
 6. **Request-time session reads need `export const instant = false`.** With Next 16 `cacheComponents`, segments that read cookies/headers at request time (root `page.tsx` + every role layout) must opt out of static prerendering; the blessed migration flag is documented in `node_modules/next/dist/docs/authentication-with-cache-components.md`.
 
