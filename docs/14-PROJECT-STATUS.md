@@ -89,11 +89,11 @@
 
 ## 2. Business Decisions (Q-01 … Q-20)
 
-> **No rule was invented for these.** Proposed defaults are documented in `02-REQUIREMENTS.md` §3 and marked _pending approval_. Development of affected features should not begin until the owning question is resolved or the default is formally accepted.
+The registration workflow in Q-01 was approved on 2026-12-27. Other pending questions remain subject to approval.
 
 | Q    | Topic                                                    | Affects                  | Proposed default                                  | Status                |
 | ---- | -------------------------------------------------------- | ------------------------ | ------------------------------------------------- | --------------------- |
-| Q-01 | Account provisioning: admin-created vs open signup       | FR-AUTH-01               | Admin-created + invite                            | ⏳ pending            |
+| Q-01 | Account provisioning and registration                    | FR-AUTH-01               | Student self-signup; Parent request + Admin verification; staff Admin-provisioned | ✅ resolved (2026-12-27) |
 | Q-02 | Email provider for password reset                        | FR-AUTH-05               | SMTP provider; v1 fallback: admin manual reset    | ⏳ pending            |
 | Q-03 | Academic year/term data model                            | FR-CLS-05, all schemas   | `academicYear` string field; year mgmt UI Phase 2 | ⏳ pending            |
 | Q-04 | Diary edit-after-publish semantics                       | FR-DIA-03                | Edits allowed, audited, timestamp updated         | ⏳ pending            |
