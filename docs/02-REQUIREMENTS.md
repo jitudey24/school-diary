@@ -14,7 +14,7 @@ Each requirement has a stable ID used across tests, the roadmap (`11-IMPLEMENTAT
 
 | ID         | Requirement                                                                                                                                             | Priority |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| FR-AUTH-01 | Accounts are provisioned by an Admin (or invite flow); no open self-signup (see Q-01)                                                                   | P0       |
+| FR-AUTH-01 | Students may self-register with the forced `student` role; Parent/Guardian access requires a pending request and Admin verification/approval; privileged roles are Admin-provisioned only | P0       |
 | FR-AUTH-02 | Users log in with email + password; sessions use httpOnly, SameSite cookies                                                                             | P0       |
 | FR-AUTH-03 | Users can log out; sessions can be revoked individually and all-at-once                                                                                 | P0       |
 | FR-AUTH-04 | Users can change their own password (requires current password)                                                                                         | P0       |
@@ -26,7 +26,7 @@ Each requirement has a stable ID used across tests, the roadmap (`11-IMPLEMENTAT
 | FR-AUTH-10 | Users can view and revoke their own active sessions                                                                                                     | P1       |
 | FR-AUTH-11 | Role changes by Admin are recorded in the audit log                                                                                                     | P0       |
 
-### 1.2 Student Management (FR-STU)
+- Parent request fields: name, email, phone, relationship, and Student admission number. No password is collected on the public request form.\n- Admin verifies the guardian against school records, then approves (creates a `parent` account and student link) or rejects the request.\n\n### 1.2 Student Management (FR-STU)
 
 | ID        | Requirement                                                                                            | Priority |
 | --------- | ------------------------------------------------------------------------------------------------------ | -------- |
