@@ -20,7 +20,7 @@ Role is stored on the Better Auth `user` document (`user.role`). A user has exac
 
 ---
 
-## 2. Capability Model
+## 1.1 Account registration and provisioning\n\n- Public Student signup is allowed. The server assigns the default `student` role; clients cannot choose a role.\n- Public Parent/Guardian registration creates only a `pending` request. It does not create an auth user or grant a session.\n- An Admin must verify the guardian against school records before approval. Approval creates a `parent` user and exactly the requested student link; rejection closes the request.\n- Admin, Teacher, and Activity Coordinator accounts are never publicly self-registered.\n\n## 2. Capability Model
 
 Permissions are expressed as **capabilities** (`resource:action`). The backend authorizes with a capability check after role resolution; the frontend uses the same capability list only to decide what to _render_.
 
