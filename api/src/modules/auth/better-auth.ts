@@ -105,6 +105,14 @@ const buildAuth = () =>
       minPasswordLength: PASSWORD_POLICY.min,
       maxPasswordLength: PASSWORD_POLICY.max,
     },
+    // Ignore any role supplied by a modified public signup request.
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => ({ data: { ...user, role: "student" } as typeof user }),
+        },
+      },
+    },
     plugins: [
       admin({
         // `roles` = valid role VALUES (setRole/createUser validate against these
