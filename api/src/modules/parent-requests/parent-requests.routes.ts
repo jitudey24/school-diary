@@ -90,6 +90,14 @@ parentRequestsRouter.post("/admin/parent-registration-requests/:id/approve", aut
   });
   const userId = created.id ?? created.user?.id;
   if (!userId) throw new Error("Better Auth did not return the created parent user ID");
+  const createdUser = await db().collection("users").findOne(
+    { _id: new mongoose.Types.ObjectId(userId) },
+    { projection: { role: 1 } },
+  );
+  if (createdUser?.role !== "parent") {
+    await db().collection("users").updateOne({ _id: new mongoose.Types.ObjectId(userId) }, { $set: { banned: true } });
+    throw new Error("Parent role provisioning was not confirmed; account has been disabled.");
+  }
 
   try {
     await db().collection("studentGuardianLinks").insertOne({
