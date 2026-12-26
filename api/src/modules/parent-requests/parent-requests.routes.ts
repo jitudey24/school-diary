@@ -35,15 +35,11 @@ export const parentRequestsRouter: Router = Router();
 // details are returned, so the endpoint cannot be used to enumerate students.
 parentRequestsRouter.post("/parent-registration-requests", validate({ body: publicRequestSchema }), apiHandler(async (req, res) => {
   const body = req.body as z.infer<typeof publicRequestSchema>;
-  const student = await db().collection("students").findOne({
-    admissionNo: body.studentId,
-    status: "active",
-  }, { projection: { _id: 1 } });
-  if (!student) throw notFound("Unable to submit request. Check the Student ID or contact the school.");
+  // Do not look up or reveal whether a submitted admission number exists here.
   const email = body.email.toLowerCase();
   const existing = await requests().findOne({
     email,
-    studentId: student._id,
+    studentCode: body.studentId,
     status: "pending",
   });
   if (existing) throw conflict("A pending request already exists for this email and Student ID.");
@@ -65,7 +61,7 @@ parentRequestsRouter.get("/admin/parent-registration-requests", authGuard, requi
   const rows = await requests().aggregate([
     { $match: { status: "pending" } },
     { $sort: { createdAt: 1 } },
-    { $lookup: { from: "students", localField: "studentId", foreignField: "_id", as: "student" } },
+    { $lookup: { from: "students", localField: "studentCode", foreignField: "admissionNo", as: "student" } },
     { $unwind: { path: "$student", preserveNullAndEmptyArrays: true } },
     { $project: {
       name: 1, email: 1, phone: 1, relation: 1, status: 1, createdAt: 1,
@@ -83,6 +79,8 @@ parentRequestsRouter.post("/admin/parent-registration-requests/:id/approve", aut
   const id = req.params.id as string;
   const request = await requests().findOne({ _id: new mongoose.Types.ObjectId(id), status: "pending" });
   if (!request) throw notFound("Pending parent request not found");
+  const student = await db().collection("students").findOne({ admissionNo: request.studentCode, status: "active" }, { projection: { _id: 1 } });
+  if (!student) throw notFound("Student record could not be verified. Check the admission number before approval.");
   const existing = await db().collection("users").findOne({ email: request.email }, { projection: { _id: 1 } });
   if (existing) throw conflict("An account already exists for this email. Resolve the existing account before approval.");
 
@@ -96,7 +94,7 @@ parentRequestsRouter.post("/admin/parent-registration-requests/:id/approve", aut
   try {
     await db().collection("studentGuardianLinks").insertOne({
       userId: new mongoose.Types.ObjectId(userId),
-      studentId: request.studentId,
+      studentId: student._id,
       relation: request.relation,
       isPrimary: false,
       status: "active",
@@ -105,17 +103,17 @@ parentRequestsRouter.post("/admin/parent-registration-requests/:id/approve", aut
     });
     const updated = await requests().updateOne(
       { _id: request._id, status: "pending" },
-      { $set: { status: "approved", reviewedBy: new mongoose.Types.ObjectId(actor.userId), reviewedAt: new Date(), updatedAt: new Date(), parentUserId: new mongoose.Types.ObjectId(userId) } },
+      { $set: { status: "approved", reviewedBy: new mongoose.Types.ObjectId(actor.userId), reviewedAt: new Date(), updatedAt: new Date(), parentUserId: new mongoose.Types.ObjectId(userId), studentId: student._id } },
     );
     if (updated.modifiedCount !== 1) throw conflict("This request has already been reviewed.");
   } catch (error) {
     // Do not leave a usable orphaned parent account if linking or state update fails.
-    await db().collection("studentGuardianLinks").deleteMany({ userId: new mongoose.Types.ObjectId(userId), studentId: request.studentId });
+    await db().collection("studentGuardianLinks").deleteMany({ userId: new mongoose.Types.ObjectId(userId), studentId: student._id });
     await db().collection("users").updateOne({ _id: new mongoose.Types.ObjectId(userId) }, { $set: { banned: true } });
     throw error;
   }
 
-  await recordAudit({ actor, action: "parentRequest.approve", entity: "parentRegistrationRequests", entityId: id, meta: { parentUserId: userId, studentId: String(request.studentId) }, ...requestMeta(actor.headers) });
+  await recordAudit({ actor, action: "parentRequest.approve", entity: "parentRegistrationRequests", entityId: id, meta: { parentUserId: userId, studentId: String(student._id) }, ...requestMeta(actor.headers) });
   res.json({ data: { status: "approved", parentUserId: userId, message: "Parent account created and linked. Share the password securely with the verified guardian." } });
 }));
 
