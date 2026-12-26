@@ -1,7 +1,7 @@
 # 11 — Implementation Roadmap
 
 **Project:** School Diary
-**Status:** Approved for development — Phase 1A complete; Phase 1B awaiting approval
+**Status:** Phase 1B approved on 2026-12-27; implementation in progress
 **Last updated:** 2026-12-25
 **Rule:** No application code until documentation is approved (BR-05) — satisfied 2026-12-25.
 
@@ -79,9 +79,9 @@ Estimates assume 1–2 developers. Each milestone ends with a review against its
 
 **Tasks**
 
-- [ ] Diary module: draft/publish, unique (section, date), teacher UI editor, student/parent read views
-- [ ] Attendance module: bulk upsert, roster grid UI, "mark all present", summaries, reopen (admin)
-- [ ] Leave module: request/approve/reject/cancel, state machine, overlap check, notifications stub
+- [ ] Diary module: draft/publish, unique (section, date), teacher UI editor, student/parent read views; published edits audited (Q-04)
+- [ ] Attendance module: bulk upsert, roster grid UI, "mark all present", summaries, reopen (admin); freeze at 23:59 Asia/Dhaka (Q-08)
+- [ ] Leave module: request/approve/reject/cancel, state machine, overlap check, notifications stub; past-date approval Admin-only (Q-10)
 - [ ] Parent views: linked children diary/attendance/leave pages + child switcher
 - [ ] Teacher views: attendance marking flow, leave queue
 - [ ] Scope filters for every new endpoint (05 §7.3 table updated)
@@ -192,3 +192,14 @@ Phase 0 ──► 1A (users/students/classes need auth+scope)
 | Scope creep (fees, timetable…)      | Delay                          | Out-of-scope list (01 §4.3); changes go through Q-xx review                  |
 | Unresolved Q-xx blockers            | Rework                         | Weekly decision review; defaults documented pending approval                 |
 | Single dev bus factor               | Delay                          | Docs + tests as onboarding artifacts (AGENTS.md)                             |
+
+
+### Phase 1B approved business defaults (2026-12-27)
+
+- Q-03: `academicYear` remains a string label; year-management UI deferred to Phase 2.
+- Q-07: Single school per deployment; multi-tenancy excluded from v1.
+- Q-04: Published diary edits allowed with audit event and updated timestamp.
+- Q-08: Attendance editable until 23:59 in `Asia/Dhaka`; Admin may reopen after freeze.
+- Q-09: Weekend days configurable; holiday calendar deferred to Phase 2.
+- Q-10: Only Admin may approve backdated leave.
+- Q-13: School timezone is `Asia/Dhaka` in v1.
