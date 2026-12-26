@@ -24,6 +24,7 @@
 app/
 ├── (public)/
 │   ├── login/page.tsx
+│   ├── register/page.tsx             account-access guidance; no public self-signup (FR-AUTH-01)
 │   ├── forgot-password/page.tsx      (not built — blocked on Q-02 email provider)
 │   └── reset-password/page.tsx       (not built — blocked on Q-02 email provider)
 │
@@ -122,7 +123,7 @@ app/
 ├── api/export/students/route.ts      CSV passthrough → `GET /api/v1/students/export` (streamed through the one typed client)
 ├── error.tsx                         route error boundary: API outage/5xx → retry UI (never a redirect loop)
 ├── layout.tsx                         root: providers + Toaster
-└── page.tsx                           → redirect by role to home dashboard
+└── page.tsx                           → public landing page; role dashboards require sign-in
 ```
 
 > Parent child-scoping in URLs (`/parent/children/[studentId]`) is **cosmetic navigation only** — the API independently rejects unlinked IDs with `403`. A parent hand-typing an unlinked student ID sees an error state, never data.
