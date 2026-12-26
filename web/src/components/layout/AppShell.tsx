@@ -46,6 +46,7 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "Classes", href: "/admin/classes", icon: School, capability: "classes:read" },
     { label: "Teachers", href: "/admin/teachers", icon: UserCog, capability: "teachers:read" },
     { label: "Users", href: "/admin/users", icon: Users, capability: "users:manage" },
+    { label: "Parent requests", href: "/admin/parent-requests", icon: Baby, capability: "users:manage" },
     { label: "Audit logs", href: "/admin/audit-logs", icon: ScrollText, capability: "audit:read" },
   ],
   teacher: [{ label: "Dashboard", href: "/teacher", icon: LayoutDashboard }],
