@@ -9,6 +9,8 @@
 
 ## 1. Principles
 
+**Visual system:** Midnight Navy (`#142B3B`), Fresh Teal (`#20B8A5`), and Warm Cream (`#F5F2E9`). Shared CSS tokens also theme shadcn surfaces and the sidebar; dark mode uses the same palette family.
+
 1. **Presentation only.** The frontend never decides authorization — Express does. Frontend role/capability checks only control what is _rendered_ (cosmetic).
 2. **One typed API client.** All network calls go through `lib/api.ts` — no raw `fetch` elsewhere.
 3. **Server Components first** for initial data; Client Components for interactivity (forms, grids).
