@@ -1,4 +1,12 @@
+import Link from "next/link";
 import { headers } from "next/headers";
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarCheck,
+  ClipboardList,
+  GraduationCap,
+} from "lucide-react";
 import { apiGet } from "@/lib/api";
 import type { StudentDTO } from "@/lib/types";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -7,20 +15,42 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = { title: "Student dashboard · School Diary" };
 
-/** FR-DSH-04 — student home: own record (self scope enforced server-side). */
+const studentModules = [
+  {
+    title: "My Diary",
+    description: "Read daily class updates and lesson notes.",
+    href: "/student/diary",
+    icon: BookOpen,
+  },
+  {
+    title: "Attendance",
+    description: "Review your attendance record and history.",
+    href: "/student/attendance",
+    icon: CalendarCheck,
+  },
+  {
+    title: "Leave Requests",
+    description: "Request leave and follow its approval status.",
+    href: "/student/leave",
+    icon: ClipboardList,
+  },
+];
+
+/** FR-DSH-04 — student home; student data remains API-scoped to the signed-in student. */
 export default async function StudentDashboard() {
   const cookie = (await headers()).get("cookie");
   const { data: rows } = await apiGet<StudentDTO[]>("/students", { limit: 5 }, { cookie });
   const me = rows[0];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">Student dashboard</h1>
+    <div className="space-y-8">
+      <section className="space-y-1">
+        <p className="text-sm font-medium text-primary">Student portal</p>
+        <h1 className="text-2xl font-semibold tracking-tight">Welcome back{me ? `, ${me.firstName}` : ""}!</h1>
         <p className="text-sm text-muted-foreground">
-          Your diary, attendance and results live here.
+          Your school day, learning updates, and attendance in one place.
         </p>
-      </div>
+      </section>
 
       {!me ? (
         <EmptyState
@@ -28,52 +58,73 @@ export default async function StudentDashboard() {
           hint="Ask the school office to link your admission record to this login."
         />
       ) : (
-        <Card className="max-w-xl">
-          <CardHeader className="flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-base">
-              {me.firstName} {me.lastName}
-            </CardTitle>
-            <StatusBadge status={me.status} />
-          </CardHeader>
-          <CardContent>
-            <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        <>
+          <Card className="overflow-hidden">
+            <div className="grid gap-5 bg-gradient-to-r from-primary/10 via-background to-background p-5 sm:grid-cols-[1fr_auto] sm:items-center">
+              <div className="flex items-center gap-3">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <GraduationCap className="size-6" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    My student profile
+                  </p>
+                  <h2 className="truncate text-lg font-semibold">
+                    {me.firstName} {me.lastName}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    Admission no. {me.admissionNo}
+                  </p>
+                </div>
+              </div>
+              <StatusBadge status={me.status} />
+            </div>
+            <CardContent className="grid gap-4 border-t pt-5 sm:grid-cols-3">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Admission no
-                </dt>
-                <dd className="font-mono text-sm">{me.admissionNo}</dd>
+                <p className="text-xs text-muted-foreground">Class & section</p>
+                <p className="mt-1 text-sm font-medium">
+                  {me.section ? `${me.section.className} · ${me.section.name}` : "Not assigned"}
+                </p>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-muted-foreground">Class</dt>
-                <dd className="text-sm">
-                  {me.section ? `${me.section.className} · ${me.section.name}` : "—"}
-                </dd>
+                <p className="text-xs text-muted-foreground">Academic year</p>
+                <p className="mt-1 text-sm font-medium">{me.academicYear ?? "—"}</p>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Academic year
-                </dt>
-                <dd className="text-sm">{me.academicYear ?? "—"}</dd>
+                <p className="text-xs text-muted-foreground">Date of birth</p>
+                <p className="mt-1 text-sm font-medium">{me.dob ?? "—"}</p>
               </div>
-              <div>
-                <dt className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Date of birth
-                </dt>
-                <dd className="text-sm">{me.dob ?? "—"}</dd>
-              </div>
-            </dl>
-          </CardContent>
-        </Card>
-      )}
+            </CardContent>
+          </Card>
 
-      <Card className="max-w-xl">
-        <CardHeader>
-          <CardTitle className="text-base">Coming next</CardTitle>
-        </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">
-          Phase 1B adds your diary entries, attendance history, and leave requests.
-        </CardContent>
-      </Card>
+          <section className="space-y-3">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight">My school activities</h2>
+              <p className="text-sm text-muted-foreground">
+                Open a section to view your personal school records.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {studentModules.map(({ title, description, href, icon: Icon }) => (
+                <Link key={title} href={href} className="group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <Card className="h-full transition-colors group-hover:border-primary/50 group-hover:bg-muted/30">
+                    <CardHeader className="space-y-3">
+                      <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </div>
+                      <CardTitle className="text-base">{title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex items-end justify-between gap-3">
+                      <p className="text-sm text-muted-foreground">{description}</p>
+                      <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }
