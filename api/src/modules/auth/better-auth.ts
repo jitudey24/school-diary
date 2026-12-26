@@ -85,8 +85,8 @@ const restrictedRole = adminAc.newRole({ user: [], session: [] });
  * Better Auth instance (docs/10 §4, docs/08 §8).
  * - Mongo adapter with `usePlural` → collections `users/sessions/accounts/verifications`
  *   (docs/05 §3); `transaction: false` because standalone MongoDB has no transactions.
- * - `disableSignUp: true` → no public registration (FR-AUTH-01); admin provisions
- *   accounts via POST /api/v1/users.
+ * - Public email/password registration is enabled for the default `student` role only.
+ *   The admin plugin's defaultRole is `student`; privileged roles remain admin-provisioned.
  * - Admin plugin: role on the `users` doc; only role `admin` passes its internal
  *   permission checks (default AC roles admin/user — other app roles get no rights).
  * - Rate limit: 5 sign-in attempts / 15 min (docs/06 §2); disabled under NODE_ENV=test
@@ -101,7 +101,7 @@ const buildAuth = () =>
     database: mongodbAdapter(dbProxy, { transaction: false, usePlural: true }),
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true,
+      disableSignUp: false,
       minPasswordLength: PASSWORD_POLICY.min,
       maxPasswordLength: PASSWORD_POLICY.max,
     },
