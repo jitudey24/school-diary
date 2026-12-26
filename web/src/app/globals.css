@@ -49,72 +49,74 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  color-scheme: light;
+  --background: #F5F2E9;
+  --foreground: #142B3B;
+  --card: #FFFFFF;
+  --card-foreground: #142B3B;
+  --popover: #FFFFFF;
+  --popover-foreground: #142B3B;
+  --primary: #20B8A5;
+  --primary-foreground: #142B3B;
+  --secondary: #D9F3EC;
+  --secondary-foreground: #142B3B;
+  --muted: #EDEAE1;
+  --muted-foreground: #627780;
+  --accent: #FCEBDD;
+  --accent-foreground: #754A2C;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --border: #D9DED8;
+  --input: #D9DED8;
+  --ring: #20B8A5;
+  --chart-1: #20B8A5;
+  --chart-2: #142B3B;
+  --chart-3: #E9A66B;
+  --chart-4: #78B9A9;
+  --chart-5: #627780;
+  --radius: 0.8rem;
+  --sidebar: #142B3B;
+  --sidebar-foreground: #F5F2E9;
+  --sidebar-primary: #20B8A5;
+  --sidebar-primary-foreground: #142B3B;
+  --sidebar-accent: #234456;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #294554;
+  --sidebar-ring: #20B8A5;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --background: #102330;
+  --foreground: #F5F2E9;
+  --card: #183444;
+  --card-foreground: #F5F2E9;
+  --popover: #183444;
+  --popover-foreground: #F5F2E9;
+  --primary: #55D4C3;
+  --primary-foreground: #102330;
+  --secondary: #234456;
+  --secondary-foreground: #F5F2E9;
+  --muted: #1C3949;
+  --muted-foreground: #B0C1C7;
+  --accent: #493D32;
+  --accent-foreground: #FCEBDD;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: #315061;
+  --input: #315061;
+  --ring: #55D4C3;
+  --chart-1: #55D4C3;
+  --chart-2: #8ABFB4;
+  --chart-3: #E9A66B;
+  --chart-4: #7195A6;
+  --chart-5: #D9F3EC;
+  --sidebar: #0C1D28;
+  --sidebar-foreground: #F5F2E9;
+  --sidebar-primary: #55D4C3;
+  --sidebar-primary-foreground: #102330;
+  --sidebar-accent: #183444;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #294554;
+  --sidebar-ring: #55D4C3;
 }
 
 @layer base {
@@ -125,6 +127,6 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
 }
