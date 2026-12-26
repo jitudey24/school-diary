@@ -1,7 +1,7 @@
 # 14 — Project Status
 
 **Project:** School Diary
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-27
 
 ---
 
@@ -9,7 +9,7 @@
 
 | Aspect                 | Status                                                                     |
 | ---------------------- | -------------------------------------------------------------------------- |
-| Phase                  | **Phase 1A (Core Backbone) COMPLETE — awaiting approval for Phase 1B**     |
+| Phase                  | **Phase 1A complete — Phase 1B approved and in progress**     |
 | Documentation          | ✅ All 16 documents complete; updated alongside Phase 1A (06/07/08/11/14)  |
 | Application code       | ✅ Phase 1A backend (auth/RBAC/scope + 6 modules) + admin frontend built  |
 | Tests                  | ✅ 59/59 passing (local mongod **and** Atlas `school_diary_test`)          |
@@ -95,17 +95,17 @@ The registration workflow in Q-01 was approved on 2026-12-27. Other pending ques
 | ---- | -------------------------------------------------------- | ------------------------ | ------------------------------------------------- | --------------------- |
 | Q-01 | Account provisioning and registration                    | FR-AUTH-01               | Student self-signup; Parent request + Admin verification; staff Admin-provisioned | ✅ resolved (2026-12-27) |
 | Q-02 | Email provider for password reset                        | FR-AUTH-05               | SMTP provider; v1 fallback: admin manual reset    | ⏳ pending            |
-| Q-03 | Academic year/term data model                            | FR-CLS-05, all schemas   | `academicYear` string field; year mgmt UI Phase 2 | ⏳ pending            |
-| Q-04 | Diary edit-after-publish semantics                       | FR-DIA-03                | Edits allowed, audited, timestamp updated         | ⏳ pending            |
+| Q-03 | Academic year/term data model                            | FR-CLS-05, all schemas   | `academicYear` string field; year mgmt UI Phase 2 | ✅ resolved (2026-12-27) |
+| Q-04 | Diary edit-after-publish semantics                       | FR-DIA-03                | Edits allowed, audited, timestamp updated         | ✅ resolved (2026-12-27) |
 | Q-05 | Timetable scope                                          | 01 §4.3                  | Out of scope v1; diary subjects free-form         | ⏳ pending            |
 | Q-06 | Notification channels (in-app/email/SMS/push)            | FR-NTF, ADR-006          | In-app only in v1                                 | ⏳ pending            |
-| Q-07 | Multi-tenancy (one school vs many)                       | whole architecture       | Single school per deployment                      | ⏳ pending            |
-| Q-08 | Attendance freeze window                                 | FR-ATT-02/08             | Edit until 23:59 school time; admin reopen        | ⏳ pending            |
-| Q-09 | Holiday/weekend calendar                                 | FR-ATT-08                | Configurable weekends; holiday list Phase 2       | ⏳ pending            |
-| Q-10 | Leave backdating rules                                   | FR-LEV-08                | Past-date approval: admin only                    | ⏳ pending            |
+| Q-07 | Multi-tenancy (one school vs many)                       | whole architecture       | Single school per deployment                      | ✅ resolved (2026-12-27) |
+| Q-08 | Attendance freeze window                                 | FR-ATT-02/08             | Edit until 23:59 school time; admin reopen        | ✅ resolved (2026-12-27) |
+| Q-09 | Holiday/weekend calendar                                 | FR-ATT-08                | Configurable weekends; holiday list Phase 2       | ✅ resolved (2026-12-27) |
+| Q-10 | Leave backdating rules                                   | FR-LEV-08                | Past-date approval: admin only                    | ✅ resolved (2026-12-27) |
 | Q-11 | Homework submission model (mark-done vs uploads)         | FR-HW-03/05              | v1 teacher mark-done; submissions deferred        | ⏳ pending            |
 | Q-12 | Grading scale & report card format                       | FR-EXM-06/08             | Percentage + admin-configured letter bands        | ⏳ pending            |
-| Q-13 | School timezone/locale                                   | NFR-17, dates everywhere | Single configurable school timezone               | ⏳ pending            |
+| Q-13 | School timezone/locale                                   | NFR-17, dates everywhere | `Asia/Dhaka` for v1                                | ✅ resolved (2026-12-27) |
 | Q-14 | Data retention/deletion policy (minors)                  | NFR-19                   | Archive default; audited hard delete on request   | ⏳ pending            |
 | Q-15 | Sibling linking: one parent → many children              | FR-STU-05                | Supported (assumed; design already multi-child)   | ⏳ pending            |
 | Q-16 | Multi-role users (e.g., teacher who is also coordinator) | 03 §1                    | One role per user                                 | ⏳ pending            |
@@ -195,9 +195,9 @@ The registration workflow in Q-01 was approved on 2026-12-27. Other pending ques
 
 ## 5. Open Items / Next Steps
 
-1. **Review Phase 1A → approval to start Phase 1B** (diary, attendance, leave — per `11-IMPLEMENTATION-ROADMAP.md` §4; AC-1B gate).
+1. Implement and validate Phase 1B (diary, attendance, leave) against AC-1B.
 2. **CI pipeline still open** (roadmap Phase 0 task 6; D-09 absorbed it into Phase 1A but it was not built) — typecheck + lint + test workflow on PR.
-3. **Resolve or accept defaults for Q-01 … Q-20** (19 remaining; Q-01/Q-03/Q-07/Q-13 also block Phase 1B features).
+3. Resolve remaining non-blocking Q-xx items during the relevant phase.
 4. Confirm hosting target (Q-20) before deployment work.
 5. UAT: full manual click-through of the provisioning chain (AC-1A criterion 1 is test/seed-verified; every step visible in UI confirmed page-by-page, not yet as one continuous human session).
 6. Known lint warnings: 12 × `react-hooks/incompatible-library` from react-hook-form `watch()` — upstream issue, no action required.
@@ -208,3 +208,18 @@ The registration workflow in Q-01 was approved on 2026-12-27. Other pending ques
 - Added a public landing page at `/`; visitors can now view the product overview without being redirected to sign-in.
 - Added `/register` as an account-access guidance page. It intentionally does not create accounts because FR-AUTH-01 prohibits public self-signup; accounts are provisioned by school administrators (Q-01 remains pending).
 - `/login` remains available, and role-protected dashboard routes continue to enforce authentication through the existing proxy and server layouts.
+
+
+## 6. Phase 1B approvals (2026-12-27)
+
+The user approved the following defaults for Phase 1B:
+
+- Q-03: Keep `academicYear` as a string label (for example `2026-2027`); defer year-management UI to Phase 2.
+- Q-07: One school per deployment; no multi-tenancy in v1.
+- Q-04: Published diary entries may be edited; edits are audited and update the timestamp.
+- Q-08: Attendance is editable until 23:59 in the school timezone; after that only Admin can reopen it.
+- Q-09: Weekend days are configurable; holiday calendar is deferred to Phase 2.
+- Q-10: Backdated leave requests may only be approved by Admin.
+- Q-13: Use `Asia/Dhaka` as the v1 school timezone.
+
+These approvals unblock Phase 1B development. They do not approve deployment or Phase 2 scope.
