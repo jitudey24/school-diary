@@ -2,11 +2,15 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Optimistic auth redirects (docs/07 §1.4 — "redirect ≠ security").
- * Presence of the session cookie only decides where the browser GOES;
- * every role/data decision happens server-side in layouts (GET /me) and
- * in the API (401/403). A forged cookie lands on a page that immediately
- * bounces back to /login — never on protected DATA.
+ * Optimistic auth redirect for protected routes only (docs/07 §1.4).
+ * Cookie presence is a fast-path, not proof of a valid session.
+ * Server layouts still verify the session and role through GET /api/v1/me;
+ * the API remains authoritative for every data-access decision.
+ *
+ * Do not redirect /login based on cookie presence. An expired or forged
+ * cookie may still be present, and sending /login → / → /login would create
+ * a redirect loop. The login page must remain reachable so the user can
+ * sign in again and replace a stale session.
  */
 const SESSION_COOKIE = "better-auth.session_token";
 const PROTECTED_PREFIXES = ["/admin", "/teacher", "/student", "/parent", "/coordinator"];
@@ -26,13 +30,6 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (pathname === "/login" && hasSession) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/";
-    url.search = "";
-    return NextResponse.redirect(url);
-  }
-
   return NextResponse.next();
 }
 
@@ -43,6 +40,5 @@ export const config = {
     "/student/:path*",
     "/parent/:path*",
     "/coordinator/:path*",
-    "/login",
   ],
 };
