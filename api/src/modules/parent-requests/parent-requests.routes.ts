@@ -110,6 +110,7 @@ parentRequestsRouter.post("/admin/parent-registration-requests/:id/approve", aut
     if (updated.modifiedCount !== 1) throw conflict("This request has already been reviewed.");
   } catch (error) {
     // Do not leave a usable orphaned parent account if linking or state update fails.
+    await db().collection("studentGuardianLinks").deleteMany({ userId: new mongoose.Types.ObjectId(userId), studentId: request.studentId });
     await db().collection("users").updateOne({ _id: new mongoose.Types.ObjectId(userId) }, { $set: { banned: true } });
     throw error;
   }
