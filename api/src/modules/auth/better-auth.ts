@@ -109,7 +109,11 @@ const buildAuth = () =>
     databaseHooks: {
       user: {
         create: {
-          before: async (user) => ({ data: { ...user, role: "student" } as typeof user }),
+          before: async (user, context) => {
+            // Preserve privileged roles only for authenticated Admin provisioning.
+            if (context?.context.session?.user.role === "admin") return { data: user };
+            return { data: { ...user, role: "student" } as typeof user };
+          },
         },
       },
     },
