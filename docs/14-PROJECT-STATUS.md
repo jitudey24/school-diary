@@ -201,3 +201,10 @@
 4. Confirm hosting target (Q-20) before deployment work.
 5. UAT: full manual click-through of the provisioning chain (AC-1A criterion 1 is test/seed-verified; every step visible in UI confirmed page-by-page, not yet as one continuous human session).
 6. Known lint warnings: 12 × `react-hooks/incompatible-library` from react-hook-form `watch()` — upstream issue, no action required.
+
+
+## 4. Public entry pages update (2026-12-26)
+
+- Added a public landing page at `/`; visitors can now view the product overview without being redirected to sign-in.
+- Added `/register` as an account-access guidance page. It intentionally does not create accounts because FR-AUTH-01 prohibits public self-signup; accounts are provisioned by school administrators (Q-01 remains pending).
+- `/login` remains available, and role-protected dashboard routes continue to enforce authentication through the existing proxy and server layouts.
