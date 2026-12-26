@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "School Diary",
-  description: "School Student Digital Diary & Management Platform",
+  title: "School Diary | A clearer view of every school day",
+  description: "A connected school diary for administrators, teachers, students, and parents.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
