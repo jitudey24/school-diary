@@ -77,7 +77,7 @@ app/
 │
 ├── (student)/student/                 ← layout: requireRole("student")
 │   ├── layout.tsx
-│   ├── page.tsx                       → Student Dashboard (FR-DSH-04)
+│   ├── page.tsx                       → Student Dashboard: welcome, own profile, My Diary, Attendance, Leave Requests (FR-DSH-04)
 │   ├── diary/page.tsx
 │   ├── attendance/page.tsx            own history + % (FR-ATT-05)
 │   ├── homework/page.tsx              (Phase 2)
