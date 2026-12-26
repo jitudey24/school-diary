@@ -66,12 +66,12 @@ POST /api/auth/sign-in/email
 
 ---
 
-## 3. Users & Administration (Phase 1)
+### Public registration\n\n| Method | Path | Who | Description |\n| --- | --- | --- | --- |\n| POST | `/api/auth/sign-up/email` | public | Student signup; Better Auth assigns default role `student` |\n| POST | `/parent-registration-requests` | public | Submit a Parent/Guardian request; no auth account is created |\n| GET | `/admin/parent-registration-requests` | `users:manage` | Admin-only pending request queue |\n| POST | `/admin/parent-registration-requests/:id/approve` | `users:manage` | Admin supplies initial password; creates parent account and guardian link |\n| POST | `/admin/parent-registration-requests/:id/reject` | `users:manage` | Reject pending request |\n\nParent approval must follow manual school-record verification. Student admission number alone is not proof of guardianship. The initial password is entered by the Admin during approval and must be delivered only to the verified guardian through a secure channel.\n\n## 3. Users & Administration (Phase 1)
 
 | Method | Path                    | Cap            | Description                                                      |
 | ------ | ----------------------- | -------------- | ---------------------------------------------------------------- |
 | GET    | `/users`                | `users:manage` | List users (filter `role`, `q`, paginated)                       |
-| POST   | `/users`                | `users:manage` | Create user with role (A) — triggers account provisioning (Q-01) |
+| POST   | `/users`                | `users:manage` | Create staff/other accounts with role (A) |
 | GET    | `/users/:id`            | `users:manage` | User detail                                                      |
 | PATCH  | `/users/:id`            | `users:manage` | Update name/email/role (role change → audit)                     |
 | POST   | `/users/:id/deactivate` | `users:manage` | Ban user, revoke sessions                                        |

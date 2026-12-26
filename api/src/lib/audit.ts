@@ -29,6 +29,8 @@ export const AUDIT_ACTIONS = [
   "teacher.update",
   "assignment.create",
   "assignment.delete",
+  "parentRequest.approve",
+  "parentRequest.reject",
 ] as const;
 
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];

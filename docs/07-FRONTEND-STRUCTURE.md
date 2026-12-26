@@ -26,14 +26,14 @@
 app/
 ├── (public)/
 │   ├── login/page.tsx
-│   ├── register/page.tsx             account-access guidance; no public self-signup (FR-AUTH-01)
+│   ├── register/page.tsx             Student signup + Parent/Guardian request form (FR-AUTH-01)
 │   ├── forgot-password/page.tsx      (not built — blocked on Q-02 email provider)
 │   └── reset-password/page.tsx       (not built — blocked on Q-02 email provider)
 │
 ├── (admin)/admin/                     ← layout: requireRole("admin")
 │   ├── layout.tsx                     (AdminSidebar + Topbar)
 │   ├── page.tsx                       → Admin Dashboard (FR-DSH-02)
-│   ├── students/
+│   ├── parent-requests/page.tsx       Admin approval queue\n│   ├── students/
 │   │   ├── page.tsx                   list + filters (FR-STU-03)
 │   │   ├── new/page.tsx               create (FR-STU-01)
 │   │   └── [studentId]/
