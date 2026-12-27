@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { headers } from "next/headers";
 import {
   ArrowRight,
@@ -37,7 +38,27 @@ const studentModules = [
 ];
 
 /** FR-DSH-04 — student home; student data remains API-scoped to the signed-in student. */
-export default async function StudentDashboard() {
+export default function StudentDashboard() {
+  return (
+    <Suspense
+      fallback={
+        <div className="space-y-4" aria-label="Loading student dashboard">
+          <div className="h-8 w-56 animate-pulse rounded-md bg-muted" />
+          <div className="h-36 animate-pulse rounded-xl bg-muted" />
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="h-40 animate-pulse rounded-xl bg-muted" />
+            <div className="h-40 animate-pulse rounded-xl bg-muted" />
+            <div className="h-40 animate-pulse rounded-xl bg-muted" />
+          </div>
+        </div>
+      }
+    >
+      <StudentDashboardContent />
+    </Suspense>
+  );
+}
+
+async function StudentDashboardContent() {
   const cookie = (await headers()).get("cookie");
   const { data: rows } = await apiGet<StudentDTO[]>("/students", { limit: 5 }, { cookie });
   const me = rows[0];
